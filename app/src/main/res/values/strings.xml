@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">SereneCare Clinic</string>
+    <string name="cd_clinic_logo">SereneCare Clinic logo</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_close_popup">Close popup</string>
+    <string name="cd_whatsapp_floating">Chat with clinic on WhatsApp</string>
+    <string name="cd_previous_photo">Previous photo</string>
+    <string name="cd_next_photo">Next photo</string>
+    <string name="cta_contact_clinic">Contact Clinic</string>
+    <string name="cta_explore_clinic">Explore Our Clinic</string>
+    <string name="cta_meet_doctors">Meet Our Doctors</string>
+    <string name="cta_contact_us">Contact Us</string>
+    <string name="cta_contact_doctor">Contact Doctor</string>
+    <string name="cta_learn_more">Learn More</string>
+    <string name="cta_enquire_now">Enquire Now</string>
+    <string name="cta_request_consultation">Request Consultation Details</string>
+    <string name="cta_whatsapp_clinic">WhatsApp Clinic</string>
+    <string name="cta_call_clinic">Call Clinic</string>
+    <string name="cta_get_directions">Get Directions</string>
+    <string name="cta_whatsapp_us">WhatsApp Us</string>
+    <string name="cta_call_now">Call Now</string>
+    <string name="cta_close">Close</string>
+    <string name="hero_heading">Your Health, Our Priority.</string>
+    <string name="hero_subtitle">Providing Quality Healthcare with Compassion, Expertise and Modern Medical Care.</string>
+    <string name="popup_heading">Thank You for Your Interest!</string>
+    <string name="popup_fee_label">Displayed Consultation Fee</string>
+    <string name="popup_message">Thank you for considering our clinic for your healthcare needs.\n\nFor consultation availability, timings and further information, please contact our clinic directly through WhatsApp or phone.\n\nOur team will be happy to assist you.</string>
+    <string name="popup_final_banner">FOR CONSULTATION ENQUIRIES, PLEASE CALL OR WHATSAPP US.</string>
+    <string name="popup_closing">Thank You. Have a Wonderful Day Ahead!</string>
+    <string name="footer_message">Your Health Matters. Thank You for Visiting Our Clinic!</string>
+    <string name="demo_disclaimer_banner">Demo clinic showcase — doctor portraits, phone (+91 98765 43210), fees, and sample reviews are editable in ClinicData.kt. Includes live AI guidance.</string>
+</resources>

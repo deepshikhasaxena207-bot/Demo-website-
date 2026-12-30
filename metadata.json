@@ -1,0 +1,6 @@
+{
+  "name": "SereneCare Clinic",
+  "description": "Premium medical clinic demo app showcasing doctors, services, facilities, gallery, transparent consultation fees, and direct WhatsApp & phone enquiry options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
