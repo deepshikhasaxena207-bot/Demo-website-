@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SereneCare Clinic — Medical Clinic Showcase Demo</title>
+  <meta name="description" content="SereneCare Clinic showcase demo featuring experienced doctors, medical services, transparent consultation fees, clinic facilities, gallery, and direct WhatsApp and phone enquiry options." />
+  <link rel="icon" type="image/jpeg" href="./app/src/main/res/drawable/ic_clinic_logo_fg_1798614352811.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #0B4F8A;
+      --blue-dark: #073258;
+      --blue-light: #0284C7;
+      --sky: #E0F2FE;
+      --cyan: #06B6D4;
+      --cyan-soft: #CCF2F4;
+      --cyan-tint: #EBF9FB;
+      --green: #16A34A;
+      --green-bright: #22C55E;
+      --green-tint: #DCFCE7;
+      --bg: #F6FAFD;
+      --surface: #FFFFFF;
+      --border: #DCE8F2;
+      --ink: #0E2235;
+      --muted: #476075;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(7, 50, 88, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 8px 24px rgba(7, 50, 88, 0.09);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 74px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; flex-shrink: 0; }
+    .brand-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--blue-dark); white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 8px 11px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--sky); color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-dark);
+      font-size: 1.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 6px 18px rgba(11, 79, 138, 0.22); }
+    .btn-sky { background: var(--blue-light); color: #fff; }
+    .btn-white { background: #fff; color: var(--blue-dark); }
+    .btn-outline-white { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.72); }
+    .btn-outline-blue { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-whatsapp { background: var(--green); color: #fff; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28); }
+    .btn-sm { min-height: 42px; padding: 0 16px; font-size: 0.84rem; }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 74px;
+      inset-inline: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 24px;
+      box-shadow: 0 18px 36px rgba(7, 50, 88, 0.14);
+      z-index: 39;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .mobile-drawer a:hover { background: var(--bg); color: var(--blue); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 112px 0 64px;
+      overflow: hidden;
+      background: var(--blue-dark);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 36, 63, 0.82) 0%, rgba(11, 79, 138, 0.55) 55%, rgba(7, 50, 88, 0.94) 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(92, 225, 230, 0.16);
+      border: 1px solid rgba(92, 225, 230, 0.45);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green-bright); flex-shrink: 0; }
+    .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.85rem); color: #fff; font-weight: 800; margin-bottom: 18px; }
+    .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255, 255, 255, 0.92); max-width: 600px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-highlights { display: flex; flex-wrap: wrap; gap: 12px; }
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Demo Notice */
+    .notice-bar {
+      margin: 20px auto;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--blue-dark);
+      font-size: 0.84rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Section Shell */
+    section { padding: 76px 0; }
+    section.white { background: #fff; }
+    section.tint { background: linear-gradient(180deg, var(--cyan-tint), var(--bg)); }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cyan-tint);
+      border: 1px solid rgba(6, 182, 212, 0.30);
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 { font-size: clamp(1.85rem, 3.6vw, 2.55rem); color: var(--ink); margin-bottom: 12px; }
+    .sec-head p { color: var(--muted); font-size: 1rem; }
+    .accent-bar {
+      width: 56px;
+      height: 3.5px;
+      border-radius: 999px;
+      margin: 16px auto 0;
+      background: linear-gradient(90deg, var(--blue), var(--cyan), var(--green-bright));
+    }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 36px; align-items: center; }
+    .about-media { position: relative; }
+    .about-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 26px; box-shadow: var(--shadow); }
+    .est-badge {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .est-badge span { display: block; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; }
+    .est-badge strong { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--blue-dark); font-size: 1.15rem; }
+    .quote-box {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 1.4;
+      color: var(--blue-dark);
+      background: var(--cyan-tint);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin: 16px 0 20px;
+    }
+    .pillars { display: grid; gap: 12px; }
+    .pillar {
+      background: #F0F6FB;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .pillar strong { display: block; color: var(--blue-dark); font-size: 0.96rem; margin-bottom: 2px; }
+    .pillar span { color: var(--muted); font-size: 0.88rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .stat-card {
+      background: var(--cyan-tint);
+      border: 1px solid rgba(6, 182, 212, 0.26);
+      border-radius: 18px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+    .stat-card strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; color: var(--blue-dark); }
+    .stat-card span { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+    /* Doctors */
+    .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .doctor-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-photo-wrap { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; }
+    .doc-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .doc-photo-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(7, 50, 88, 0.78) 100%);
+    }
+    .doc-exp-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--blue);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .doc-caption { position: absolute; left: 16px; bottom: 14px; color: #fff; }
+    .doc-caption h3 { font-size: 1.2rem; font-weight: 800; }
+    .doc-caption span { font-size: 0.82rem; color: var(--cyan-soft); font-weight: 600; }
+    .doc-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      background: var(--cyan-tint);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .doc-meta { font-size: 0.83rem; color: var(--muted); display: grid; gap: 5px; margin-bottom: 12px; }
+    .doc-summary { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; flex: 1; }
+    .doc-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .doc-fee small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .doc-fee strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; color: var(--blue-dark); }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .svc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--cyan-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+    }
+    .service-card h3 { font-size: 1.05rem; color: var(--ink); }
+    .service-card p { font-size: 0.86rem; color: var(--muted); flex: 1; }
+    .svc-link {
+      align-self: flex-start;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 6px 0;
+    }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .price-card.featured {
+      background: var(--blue-dark);
+      color: #fff;
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 18px 40px rgba(7, 50, 88, 0.24);
+    }
+    .price-badge {
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: var(--sky);
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+    .price-card.featured .price-badge { background: rgba(6, 182, 212, 0.22); color: #9AF3F7; }
+    .price-card h3 { font-size: 1.25rem; margin-bottom: 4px; }
+    .price-sub { font-size: 0.84rem; color: var(--muted); }
+    .price-card.featured .price-sub { color: rgba(255, 255, 255, 0.78); }
+    .price-amt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 18px 0 4px;
+    }
+    .price-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
+    .price-card.featured .price-note { color: rgba(255, 255, 255, 0.75); }
+    .price-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+      font-size: 0.88rem;
+    }
+    .price-card.featured .price-list { border-top-color: rgba(255, 255, 255, 0.16); }
+
+    /* AI Banner */
+    .ai-banner {
+      border-radius: 28px;
+      padding: 36px 28px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue), #0A6CA8);
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .ai-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 12px 0 10px; }
+    .ai-banner p { max-width: 650px; margin: 0 auto 22px; color: rgba(255, 255, 255, 0.88); font-size: 0.96rem; }
+
+    /* Facilities */
+    .facilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .fac-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .fac-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .fac-body { padding: 18px; }
+    .fac-body h3 { font-size: 1.02rem; margin: 6px 0 4px; }
+    .fac-body p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery-tile {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .gallery-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .gallery-tile:hover img { transform: scale(1.05); }
+    .gallery-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(7, 50, 88, 0.85) 100%);
+    }
+    .gallery-label { position: absolute; left: 14px; bottom: 12px; color: #fff; text-align: left; }
+    .gallery-label small { display: block; font-size: 0.7rem; color: #9AF3F7; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .gallery-label strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem; }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .stars { color: #F59E0B; font-size: 1.05rem; margin: 10px 0 8px; letter-spacing: 1px; }
+    .review-card p { font-size: 0.90rem; color: var(--ink); margin-bottom: 14px; }
+    .review-card strong { display: block; color: var(--blue-dark); }
+    .review-card span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .contact-item { margin-bottom: 14px; }
+    .contact-item small { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; }
+    .contact-item strong { font-size: 0.95rem; color: var(--ink); }
+    .map-preview {
+      position: relative;
+      display: block;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 18px;
+    }
+    .map-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 50, 88, 0.25), rgba(7, 50, 88, 0.80));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 18px;
+      text-align: center;
+    }
+    .map-pin {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, var(--blue-dark), #05223C);
+      color: #fff;
+      padding: 56px 0 96px;
+      text-align: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0; }
+    .footer-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .footer-links a:hover { background: rgba(255, 255, 255, 0.16); }
+    .footer-signoff {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--cyan-soft);
+      margin: 18px 0 8px;
+    }
+    .footer-meta { font-size: 0.80rem; color: rgba(255, 255, 255, 0.65); }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 35;
+      background: var(--green);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 13px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(22, 163, 74, 0.42);
+    }
+
+    /* Full-screen Enquiry Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.22s ease; }
+    .enquiry-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .enquiry-scrim {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 24, 43, 0.88), rgba(6, 30, 53, 0.84), rgba(4, 24, 43, 0.94));
+      z-index: -1;
+    }
+    .glass-modal {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 30px 24px;
+      color: #fff;
+      text-align: center;
+      margin: auto;
+    }
+    .popup-detail-box {
+      background: rgba(7, 40, 71, 0.65);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .popup-doc-img {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      margin: 0 auto 10px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+    .popup-fee {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--green-bright);
+      line-height: 1.05;
+      margin-top: 10px;
+    }
+    .popup-close-x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.2rem;
+    }
+    .popup-btns { display: grid; gap: 10px; margin: 18px 0; }
+    .popup-final {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 14px;
+      margin-bottom: 16px;
+      color: #9AF3F7;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Service Detail Modal & Lightbox */
+    .service-modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      color: var(--ink);
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 20, 35, 0.94);
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(92vw, 900px); max-height: 68vh; object-fit: contain; border-radius: 14px; }
+    .lb-controls { display: flex; gap: 14px; margin-top: 16px; }
+    .lb-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.35rem;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .doctors-grid, .pricing-grid, .facilities-grid, .gallery-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .about-grid, .contact-grid, .doctors-grid, .pricing-grid, .facilities-grid, .gallery-grid, .reviews-grid, .services-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .brand-sub { display: none; }
+      .nav-actions .btn { padding: 0 14px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="./app/src/main/res/drawable/ic_clinic_logo_fg_1798614352811.jpg" alt="SereneCare Clinic logo" />
+        <div>
+          <div class="brand-title" data-clinic-name>SereneCare Clinic</div>
+          <div class="brand-sub">Multi-Speciality Medical Care • Est. 2012</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#doctors">Our Doctors</a>
+        <a href="#services">Services</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="openGeneralEnquiry()">Contact Clinic</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#doctors">Our Doctors</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Consultation Pricing</a>
+    <a href="#facilities">Facilities</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact Us</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <img class="hero-bg" src="./app/src/main/res/drawable/img_hero_clinic_1798614352718.jpg" alt="Modern medical clinic reception lobby" />
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="glass-pill"><span class="dot-green"></span> <span data-clinic-name>SereneCare Clinic</span> • Multi-Speciality Medical Care</div>
+      <h1>Your Health, Our Priority.</h1>
+      <p>Providing Quality Healthcare with Compassion, Expertise and Modern Medical Care.</p>
+      <div class="cta-row">
+        <a href="#about" class="btn btn-white">Explore Our Clinic →</a>
+        <a href="#doctors" class="btn btn-sky">Meet Our Doctors</a>
+        <a href="#contact" class="btn btn-outline-white">Contact Us</a>
+      </div>
+      <div class="hero-highlights">
+        <div class="highlight-chip">✓ Experienced Medical Professionals</div>
+        <div class="highlight-chip">✓ Patient-Focused Care</div>
+        <div class="highlight-chip">✓ Modern Medical Facilities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Notice -->
+  <div class="container">
+    <div class="notice-bar">
+      <span>ℹ️</span>
+      <span>Demo clinic website showcase — doctor portraits, phone (+91 98765 43210), fees, and sample testimonials are editable inside <code>CLINIC_CONFIG</code> in <code>index.html</code>. No online booking or payments collected.</span>
+    </div>
+  </div>
+
+  <!-- About Us -->
+  <section class="white" id="about">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● About Our Clinic</div>
+        <h2>Compassionate Care in a Calm, Modern Setting</h2>
+        <p>Serving families with attentive primary care, internal medicine, preventive screenings, and senior specialist consultations since 2012.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-media">
+          <img src="./app/src/main/res/drawable/img_doctor_consultation_1798614353755.jpg" alt="Doctor consulting a patient" />
+          <div class="est-badge">
+            <span>Established</span>
+            <strong>2012 • 14+ Years</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1.55rem;color:var(--blue-dark);margin-bottom:10px;">Welcome to SereneCare Clinic</h3>
+          <p style="color:var(--muted);">A modern, patient-focused medical clinic delivering attentive primary care, diabetes and metabolic guidance, preventive screenings, and senior specialist consultations in a calm, hygienic environment.</p>
+          <div class="quote-box">“Clear communication, hygienic surroundings, and attentive doctors form the foundation of every visit.”</div>
+          <div class="pillars">
+            <div class="pillar"><strong>Healthcare Philosophy</strong><span>Respectful, evidence-informed care focused on clear communication, prevention, and unhurried consultations.</span></div>
+            <div class="pillar"><strong>Medical Expertise</strong><span>Led by experienced clinicians across family medicine, diabetes &amp; metabolic care, and senior internal medicine.</span></div>
+            <div class="pillar"><strong>Patient Care Approach</strong><span>Transparent consultation fees (₹500 / ₹700 / ₹800) with simple direct contact via WhatsApp or phone.</span></div>
+            <div class="pillar"><strong>Clinic Environment</strong><span>Bright, sunlit, accessible interiors designed with strict hygiene standards and comfortable waiting lounges.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><strong>14+</strong><span>Years Serving Families</span></div>
+        <div class="stat-card"><strong>3</strong><span>Dedicated Physicians</span></div>
+        <div class="stat-card"><strong>8</strong><span>Core Medical Services</span></div>
+        <div class="stat-card"><strong>₹500+</strong><span>Transparent Fees</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Doctors -->
+  <section id="doctors">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Our Doctors</div>
+        <h2>Experienced Medical Specialists</h2>
+        <p>Meet our dedicated team across general medicine, diabetes &amp; metabolic care, and senior consultant evaluations.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="doctors-grid" id="doctorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Medical Services -->
+  <section class="white" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Medical Services</div>
+        <h2>Comprehensive Healthcare Services</h2>
+        <p>Clearly presented clinical offerings with direct enquiry options — tailor descriptions to match your practice.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Consultation Pricing -->
+  <section class="tint" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Consultation Pricing</div>
+        <h2>Transparent Consultation Fee Display</h2>
+        <p>All prices shown below are editable demo fees. No online payments are collected on this website.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </div>
+  </section>
+
+  <!-- AI Note Banner -->
+  <section class="white" style="padding: 40px 0;">
+    <div class="container">
+      <div class="ai-banner">
+        <div class="glass-pill" style="margin-bottom:8px;">✨ AI Clinic Assistant</div>
+        <h2>Live Gemini AI Runs in the Android App</h2>
+        <p>For security, live AI chat is powered by Firebase AI Logic inside our Android app rather than inside a public static GitHub Pages file. For instant help right here on the web, reach our clinic directly on WhatsApp or by phone.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <a class="btn btn-whatsapp" id="aiBannerWa" target="_blank" rel="noopener">💬 WhatsApp Clinic</a>
+          <a class="btn btn-white" href="tel:+919876543210">📞 Call +91 98765 43210</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="white" id="facilities">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Clinic Facilities</div>
+        <h2>Thoughtful Amenities for Every Visitor</h2>
+        <p>Designed for cleanliness, accessibility, and a calm clinical experience from arrival to consultation.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="facilities-grid" id="facilitiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Clinic Gallery</div>
+        <h2>Explore Our Spaces</h2>
+        <p>Click any photograph to open the full-screen lightbox viewer.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="white" id="reviews">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Patient Reviews (Sample)</div>
+        <h2>Sample Testimonial Layout</h2>
+        <p>Clearly labelled demo cards illustrating how verified patient feedback appears on your live clinic website.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="notice-bar" style="max-width:760px;margin:0 auto;">
+        <span>ℹ️</span>
+        <span>Demo Notice: The cards below are sample placeholders — not genuine patient feedback. Replace with verified reviews before publishing.</span>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <div class="eyebrow">● Contact Us</div>
+        <h2>Visit or Reach Our Clinic Directly</h2>
+        <p>For consultation timings, directions, and general healthcare enquiries, call or message our clinic reception.</p>
+        <div class="accent-bar"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 style="font-size:1.5rem;color:var(--blue-dark);margin-bottom:4px;">SereneCare Clinic</h3>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Multi-Speciality Medical Care • Est. 2012</p>
+          <div class="contact-item"><small>Complete Address</small><strong>42 Harmony Avenue, Indiranagar, Bengaluru, Karnataka 560038</strong></div>
+          <div class="contact-item"><small>Phone Number</small><strong><a href="tel:+919876543210">+91 98765 43210</a></strong></div>
+          <div class="contact-item"><small>WhatsApp Number</small><strong><a id="contactWaLink" target="_blank" rel="noopener">+91 98765 43210</a></strong></div>
+          <div class="contact-item"><small>Email Address</small><strong><a href="mailto:care@serenecareclinic.demo">care@serenecareclinic.demo</a></strong></div>
+          <div class="contact-item" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+            <small>Opening Hours (Editable)</small>
+            <strong>Mon – Sat: 09:00 AM – 01:30 PM &amp; 04:30 PM – 08:30 PM</strong>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:3px;">Sunday: 10:00 AM – 01:00 PM (Enquiry Recommended)</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <a class="map-preview" href="https://www.google.com/maps/search/?api=1&query=Indiranagar%2C+Bengaluru%2C+Karnataka+560038" target="_blank" rel="noopener">
+            <img src="./app/src/main/res/drawable/img_clinic_exterior_1798614354662.jpg" alt="Clinic exterior map preview" />
+            <div class="map-overlay">
+              <div class="map-pin">📍</div>
+              <strong>Tap for Google Maps Directions</strong>
+              <span style="font-size:0.82rem;opacity:0.9;">Indiranagar, Bengaluru</span>
+            </div>
+          </a>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Indiranagar%2C+Bengaluru%2C+Karnataka+560038" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn btn-whatsapp" id="contactWaBtn" target="_blank" rel="noopener">WhatsApp Us</a>
+            <a class="btn btn-outline-blue" href="tel:+919876543210">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <img src="./app/src/main/res/drawable/ic_clinic_logo_fg_1798614352811.jpg" alt="SereneCare Clinic logo" style="width:44px;height:44px;border-radius:12px;" />
+        <div style="text-align:left;">
+          <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;display:block;">SereneCare Clinic</strong>
+          <span style="font-size:0.78rem;color:#9AF3F7;">Multi-Speciality Medical Care • Est. 2012</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#doctors">Our Doctors</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <div class="footer-meta">+91 98765 43210 • 42 Harmony Avenue, Indiranagar, Bengaluru, Karnataka 560038</div>
+      <div class="footer-signoff">Your Health Matters. Thank You for Visiting Our Clinic!</div>
+      <div class="footer-meta">© 2026 SereneCare Clinic. All demo content is editable.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span>💬</span> <span>WhatsApp</span>
+  </a>
+
+  <!-- Full-Screen Consultation Enquiry Popup -->
+  <div class="modal-backdrop" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enquiryHeading">
+    <img class="enquiry-bg" src="./app/src/main/res/drawable/img_doctor_consultation_1798614353755.jpg" alt="" />
+    <div class="enquiry-scrim"></div>
+    <div class="glass-modal">
+      <button class="popup-close-x" onclick="closeEnquiry()" aria-label="Close popup">✕</button>
+      <div class="glass-pill" style="background:rgba(34,197,94,0.22);border-color:rgba(34,197,94,0.55);margin-bottom:14px;">✓ CONSULTATION ENQUIRY ONLY</div>
+      <h2 id="enquiryHeading" style="font-size:1.95rem;">Thank You for Your Interest!</h2>
+      <div class="popup-detail-box">
+        <img id="popupDocPhoto" class="popup-doc-img" src="./app/src/main/res/drawable/img_doctor_arjun_1798614814035.jpg" alt="" />
+        <div id="popupDocName" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.25rem;"></div>
+        <div id="popupDocSpec" style="color:var(--cyan-soft);font-size:0.9rem;margin-top:2px;"></div>
+        <div id="popupDocExp" style="color:rgba(255,255,255,0.8);font-size:0.8rem;margin-top:3px;"></div>
+        <div id="popupFee" class="popup-fee"></div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.88);margin-top:2px;">Displayed Consultation Fee</div>
+      </div>
+      <p style="font-size:0.9rem;color:rgba(255,255,255,0.90);margin-bottom:10px;">
+        Thank you for considering our clinic for your healthcare needs.<br /><br />
+        For consultation availability, timings and further information, please contact our clinic directly through WhatsApp or phone. Our team will be happy to assist you.
+      </p>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.75);margin-bottom:10px;">Note: This enquiry does not confirm an appointment or guarantee doctor availability.</p>
+      <div class="popup-btns">
+        <a id="popupWaBtn" class="btn btn-whatsapp" target="_blank" rel="noopener">💬 WhatsApp Clinic</a>
+        <a id="popupCallBtn" class="btn btn-sky" href="tel:+919876543210">📞 Call Clinic (+91 98765 43210)</a>
+      </div>
+      <div class="popup-final">FOR CONSULTATION ENQUIRIES, PLEASE CALL OR WHATSAPP US.</div>
+      <div style="margin-bottom:16px;font-size:0.92rem;">Thank You. Have a Wonderful Day Ahead!</div>
+      <button class="btn btn-outline-white" style="width:100%;" onclick="closeEnquiry()">Close</button>
+    </div>
+  </div>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceModal" style="background:rgba(4,20,35,0.72);" role="dialog" aria-modal="true">
+    <div class="service-modal-card">
+      <button class="popup-close-x" style="background:var(--bg);color:var(--ink);" onclick="closeServiceModal()" aria-label="Close">✕</button>
+      <h3 id="svcModalTitle" style="font-size:1.35rem;color:var(--blue-dark);margin-bottom:4px;"></h3>
+      <div id="svcModalMeta" style="font-size:0.82rem;color:var(--blue-light);font-weight:700;margin-bottom:12px;"></div>
+      <p id="svcModalDesc" style="color:var(--muted);font-size:0.92rem;margin-bottom:20px;"></p>
+      <button class="btn btn-primary" style="width:100%;" id="svcModalEnquireBtn">Enquire Now</button>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div style="position:absolute;top:18px;right:18px;">
+      <button class="lb-btn" onclick="closeLightbox()" aria-label="Close lightbox">✕</button>
+    </div>
+    <img id="lbImg" src="" alt="" />
+    <h3 id="lbTitle" style="margin-top:14px;"></h3>
+    <p id="lbCaption" style="font-size:0.86rem;color:rgba(255,255,255,0.78);max-width:520px;margin-top:4px;"></p>
+    <div class="lb-controls">
+      <button class="lb-btn" onclick="stepLightbox(-1)" aria-label="Previous photo">‹</button>
+      <span id="lbCounter" style="align-self:center;font-size:0.88rem;"></span>
+      <button class="lb-btn" onclick="stepLightbox(1)" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <script>
+    // Single editable configuration object for GitHub Pages deployment
+    const CLINIC_CONFIG = {
+      name: "SereneCare Clinic",
+      phoneDisplay: "+91 98765 43210",
+      phoneDial: "+919876543210",
+      whatsappDigits: "919876543210",
+      generalWaMsg: "Hello, I visited your clinic website and would like to know more about your medical services.",
+      doctors: [
+        {
+          name: "Dr. Arjun Sharma",
+          photo: "./app/src/main/res/drawable/img_doctor_arjun_1798614814035.jpg",
+          qual: "MBBS, MD (General Medicine)",
+          edu: "AIIMS New Delhi (Demo Profile)",
+          spec: "General Physician",
+          type: "General Consultation",
+          exp: "14 Years Experience",
+          langs: "English, Hindi, Kannada",
+          timings: "Mon – Sat • 09:30 AM – 01:30 PM",
+          fee: "₹500",
+          tags: ["Fever & Infections", "Preventive Care", "Family Health"],
+          summary: "Known for calm, thorough primary care consultations covering acute illnesses, blood pressure checks, and long-term family wellness planning."
+        },
+        {
+          name: "Dr. Meera Nair",
+          photo: "./app/src/main/res/drawable/img_doctor_meera_1798614815509.jpg",
+          qual: "MBBS, MS (Internal Care Specialist)",
+          edu: "CMC Vellore (Demo Profile)",
+          spec: "Specialist — Diabetes & Diagnostics",
+          type: "Specialist Consultation",
+          exp: "11 Years Experience",
+          langs: "English, Hindi, Malayalam",
+          timings: "Mon – Sat • 04:30 PM – 08:30 PM",
+          fee: "₹700",
+          tags: ["Diabetes Care", "Hypertension", "Lab Review"],
+          summary: "Specialises in metabolic health, thyroid and diabetes management, structured health checkups, and personalised lifestyle-focused care plans."
+        },
+        {
+          name: "Dr. Rajesh Kulkarni",
+          photo: "./app/src/main/res/drawable/img_doctor_rajesh_1798614814875.jpg",
+          qual: "MBBS, DNB (Internal Medicine)",
+          edu: "KEM Hospital Mumbai (Demo Profile)",
+          spec: "Senior Consultant Physician",
+          type: "Senior Doctor Consultation",
+          exp: "26 Years Experience",
+          langs: "English, Hindi, Marathi",
+          timings: "Mon, Wed, Fri • 10:30 AM – 01:00 PM",
+          fee: "₹800",
+          tags: ["Second Opinions", "Senior Care", "Complex Cases"],
+          summary: "Trusted senior clinician offering detailed second-opinion reviews, multi-condition care coordination, and geriatric wellness guidance."
+        }
+      ],
+      services: [
+        { icon: "🩺", name: "General Consultation", tier: "General Consultation", fee: "₹500", short: "Comprehensive everyday medical evaluations for acute symptoms and wellness.", detail: "Routine outpatient consultations with Dr. Arjun Sharma covering fever, infections, fatigue, coughs, headaches, and primary care concerns." },
+        { icon: "🛡️", name: "Health Checkups", tier: "General Consultation", fee: "₹500", short: "Structured routine health evaluations tailored for adults and seniors.", detail: "Personalised wellness checkup reviews covering vitals, risk factors, lifestyle habits, and recommended preventive lab panels." },
+        { icon: "💓", name: "Blood Pressure Checkup", tier: "General Consultation", fee: "₹500", short: "Dedicated BP monitoring, cardiovascular risk review, and guidance.", detail: "Hypertension screening, routine monitoring visits, and medication review consultations to help protect long-term heart health." },
+        { icon: "🩸", name: "Diabetes Consultation", tier: "Specialist Consultation", fee: "₹700", short: "Blood sugar management, HbA1c review, and preventive guidance.", detail: "Focused metabolic consultations with Dr. Meera Nair for blood sugar evaluation, HbA1c tracking, meal awareness, and preventive care." },
+        { icon: "🔬", name: "Diagnostic Services", tier: "Specialist Consultation", fee: "₹700", short: "Modern diagnostic coordination with timely physician report review.", detail: "Streamlined diagnostic coordination paired with clear physician walkthroughs of blood panels, ECGs, and wellness screening reports." },
+        { icon: "❤️", name: "Preventive Healthcare", tier: "General Consultation", fee: "₹500", short: "Proactive wellness planning focused on early risk identification.", detail: "Annual checkup planning, immunization awareness, sleep health, and stress-management guidance tailored to each life stage." },
+        { icon: "🏥", name: "Specialist Consultation", tier: "Specialist Consultation", fee: "₹700", short: "Focused consultations with experienced specialists.", detail: "Detailed specialist evaluations for chronic symptoms, metabolic concerns, blood report interpretations, and targeted care planning." },
+        { icon: "👨‍👩‍👧", name: "Family Healthcare", tier: "Senior Doctor Consultation", fee: "₹800", short: "Continuity of care for multi-generational households.", detail: "Support for working adults, parents, and elders with calm, accessible care and senior consultant oversight when needed." }
+      ],
+      pricing: [
+        { badge: "PRIMARY CARE", title: "General Consultation", docIdx: 0, fee: "₹500", items: ["One-on-one outpatient consultation", "Basic vitals & symptom discussion", "Guidance on further tests if advised", "Direct enquiry for timings & availability"] },
+        { badge: "MOST POPULAR", title: "Specialist Consultation", docIdx: 1, fee: "₹700", featured: true, items: ["Focused specialist clinical evaluation", "Review of existing medical reports", "Structured care plan discussion", "Direct enquiry for timings & availability"] },
+        { badge: "SENIOR CARE", title: "Senior Doctor Consultation", docIdx: 2, fee: "₹800", items: ["Comprehensive senior consultation", "Complex case & second-opinion review", "Long-term care roadmap discussion", "Direct enquiry for timings & availability"] }
+      ],
+      facilities: [
+        { icon: "🛋️", title: "Comfortable Waiting Area", desc: "Calm, sunlit seating designed for relaxed patient and family visits.", img: "./app/src/main/res/drawable/img_hero_clinic_1798614352718.jpg" },
+        { icon: "🚪", title: "Modern Consultation Rooms", desc: "Private, well-lit spaces prioritising dignity and clear conversation.", img: "./app/src/main/res/drawable/img_doctor_consultation_1798614353755.jpg" },
+        { icon: "🔬", title: "Medical Equipment", desc: "Well-maintained clinical tools supporting routine vitals and examinations.", img: "./app/src/main/res/drawable/img_medical_equipment_1798614354249.jpg" },
+        { icon: "✨", title: "Clean Environment", desc: "Maintained hygiene protocols across reception, corridors, and exam rooms." },
+        { icon: "🤝", title: "Patient Assistance", desc: "Courteous front-desk team ready to guide visitors with enquiries and directions." },
+        { icon: "🛎️", title: "Reception Desk", desc: "Welcoming check-in desk offering clear fee information and direct assistance." },
+        { icon: "♿", title: "Accessible Facilities", desc: "Step-free ramp entry and easy corridor flow for seniors and mobility aids.", img: "./app/src/main/res/drawable/img_clinic_exterior_1798614354662.jpg" }
+      ],
+      gallery: [
+        { cat: "Exterior", title: "Clinic Exterior", caption: "Modern glass-and-limestone exterior with accessible step-free entry ramp.", src: "./app/src/main/res/drawable/img_clinic_exterior_1798614354662.jpg" },
+        { cat: "Reception", title: "Reception Area", caption: "Bright, welcoming reception desk with calm natural lighting.", src: "./app/src/main/res/drawable/img_hero_clinic_1798614352718.jpg" },
+        { cat: "Waiting Lounge", title: "Waiting Area", caption: "Comfortable lounge seating overlooking greenery for relaxed visits.", src: "./app/src/main/res/drawable/img_hero_clinic_1798614352718.jpg" },
+        { cat: "Consultation", title: "Doctor Consultation Room", caption: "Private, sunlit suite built for unhurried doctor-patient conversations.", src: "./app/src/main/res/drawable/img_doctor_consultation_1798614353755.jpg" },
+        { cat: "Diagnostics", title: "Medical Equipment", caption: "Spotless examination room equipped for vitals, blood pressure, and checkups.", src: "./app/src/main/res/drawable/img_medical_equipment_1798614354249.jpg" },
+        { cat: "Interior", title: "Clinic Interior", caption: "Accessible walkways and clean architectural styling throughout.", src: "./app/src/main/res/drawable/img_clinic_exterior_1798614354662.jpg" }
+      ],
+      reviews: [
+        { name: "Ananya S. (Sample)", tag: "Sample Demo Review • General Consultation", text: "Demo review illustrating how verified patient feedback about Dr. Arjun Sharma's calm approach, clean lobby, and clear consultation fee communication appears here." },
+        { name: "Vikram M. (Sample)", tag: "Sample Demo Review • Diabetes Consultation", text: "Sample demo card showcasing how structured lab review visits and helpful WhatsApp reception enquiries are presented to prospective patients." },
+        { name: "Priya R. (Sample)", tag: "Sample Demo Review • Senior Consultation", text: "Sample entry — replace this card exclusively with genuine, verified patient reviews collected with permission before live launch." }
+      ]
+    };
+
+    const waUrl = (msg) => `https://wa.me/${CLINIC_CONFIG.whatsappDigits}?text=${encodeURIComponent(msg)}`;
+    const generalWaLink = waUrl(CLINIC_CONFIG.generalWaMsg);
+    ["waFloat", "contactWaLink", "contactWaBtn", "aiBannerWa"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = generalWaLink;
+    });
+
+    // Build Doctors
+    const doctorsGrid = document.getElementById("doctorsGrid");
+    CLINIC_CONFIG.doctors.forEach((doc, idx) => {
+      const card = document.createElement("article");
+      card.className = "doctor-card";
+      card.innerHTML = `
+        <div class="doc-photo-wrap">
+          <img src="${doc.photo}" alt="${doc.name}" />
+          <div class="doc-photo-grad"></div>
+          <div class="doc-exp-badge">${doc.exp}</div>
+          <div class="doc-caption"><h3>${doc.name}</h3><span>${doc.spec}</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="tags">${doc.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          <div class="doc-meta">
+            <div>🎓 ${doc.qual} • ${doc.edu}</div>
+            <div>🕒 ${doc.timings}</div>
+            <div>🗣️ Speaks: ${doc.langs}</div>
+          </div>
+          <p class="doc-summary">${doc.summary}</p>
+          <div class="doc-footer">
+            <div class="doc-fee"><small>Consultation Fee</small><strong>${doc.fee}</strong></div>
+            <button class="btn btn-primary btn-sm" onclick="openDoctorEnquiry(${idx})">Contact Doctor</button>
+          </div>
+        </div>`;
+      doctorsGrid.appendChild(card);
+    });
+
+    // Build Services
+    const servicesGrid = document.getElementById("servicesGrid");
+    CLINIC_CONFIG.services.forEach((s, idx) => {
+      const card = document.createElement("article");
+      card.className = "service-card";
+      card.innerHTML = `
+        <div class="svc-icon">${s.icon}</div>
+        <h3>${s.name}</h3>
+        <p>${s.short}</p>
+        <button class="svc-link" onclick="openServiceModal(${idx})">Learn More →</button>`;
+      servicesGrid.appendChild(card);
+    });
+
+    // Build Pricing
+    const pricingGrid = document.getElementById("pricingGrid");
+    CLINIC_CONFIG.pricing.forEach(p => {
+      const doc = CLINIC_CONFIG.doctors[p.docIdx];
+      const card = document.createElement("article");
+      card.className = "price-card" + (p.featured ? " featured" : "");
+      card.innerHTML = `
+        <div class="price-badge">${p.badge}</div>
+        <h3>${p.title}</h3>
+        <div class="price-sub">${doc.name} — ${doc.spec}</div>
+        <div class="price-amt">${p.fee}</div>
+        <div class="price-note">per consultation (demo price)</div>
+        <ul class="price-list">${p.items.map(i => `<li>✓ ${i}</li>`).join("")}</ul>
+        <button class="btn ${p.featured ? "btn-white" : "btn-outline-blue"}" onclick="openDoctorEnquiry(${p.docIdx})">Request Consultation Details</button>`;
+      pricingGrid.appendChild(card);
+    });
+
+    // Build Facilities
+    const facilitiesGrid = document.getElementById("facilitiesGrid");
+    CLINIC_CONFIG.facilities.forEach(f => {
+      const card = document.createElement("article");
+      card.className = "fac-card";
+      card.innerHTML = `${f.img ? `<img src="${f.img}" alt="${f.title}" />` : ""}<div class="fac-body"><div style="font-size:1.35rem;">${f.icon}</div><h3>${f.title}</h3><p>${f.desc}</p></div>`;
+      facilitiesGrid.appendChild(card);
+    });
+
+    // Build Gallery
+    const galleryGrid = document.getElementById("galleryGrid");
+    CLINIC_CONFIG.gallery.forEach((g, idx) => {
+      const tile = document.createElement("button");
+      tile.className = "gallery-tile";
+      tile.onclick = () => openLightbox(idx);
+      tile.innerHTML = `<img src="${g.src}" alt="${g.title}" /><div class="gallery-grad"></div><div class="gallery-label"><small>${g.cat}</small><strong>${g.title}</strong></div>`;
+      galleryGrid.appendChild(tile);
+    });
+
+    // Build Reviews
+    const reviewsGrid = document.getElementById("reviewsGrid");
+    CLINIC_CONFIG.reviews.forEach(r => {
+      const card = document.createElement("article");
+      card.className = "review-card";
+      card.innerHTML = `<span class="tag">SAMPLE DEMO</span><div class="stars">★★★★★</div><p>${r.text}</p><strong>${r.name}</strong><span>${r.tag}</span>`;
+      reviewsGrid.appendChild(card);
+    });
+
+    // Enquiry Popup Controls
+    function showEnquiry({ docName, spec, exp, type, fee, photo, msg }) {
+      document.getElementById("popupDocName").textContent = docName;
+      document.getElementById("popupDocSpec").textContent = `${spec} • ${type}`;
+      document.getElementById("popupDocExp").textContent = exp;
+      document.getElementById("popupFee").textContent = fee;
+      document.getElementById("popupDocPhoto").src = photo;
+      document.getElementById("popupWaBtn").href = waUrl(msg);
+      document.getElementById("popupCallBtn").href = `tel:${CLINIC_CONFIG.phoneDial}`;
+      document.getElementById("enquiryModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function openDoctorEnquiry(idx) {
+      const d = CLINIC_CONFIG.doctors[idx];
+      showEnquiry({
+        docName: d.name,
+        spec: d.spec,
+        exp: `${d.qual} • ${d.exp}`,
+        type: d.type,
+        fee: d.fee,
+        photo: d.photo,
+        msg: `Hello, I visited your clinic website and would like to enquire about a consultation with ${d.name}. Please share the consultation timings and further details. Thank you.`
+      });
+    }
+    function openGeneralEnquiry() { openDoctorEnquiry(0); }
+    function closeEnquiry() {
+      document.getElementById("enquiryModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Service Detail Modal
+    function openServiceModal(idx) {
+      const s = CLINIC_CONFIG.services[idx];
+      const docIdx = s.fee === "₹700" ? 1 : (s.fee === "₹800" ? 2 : 0);
+      document.getElementById("svcModalTitle").textContent = s.name;
+      document.getElementById("svcModalMeta").textContent = `${s.tier} • Displayed Fee ${s.fee}`;
+      document.getElementById("svcModalDesc").textContent = s.detail;
+      document.getElementById("svcModalEnquireBtn").onclick = () => {
+        closeServiceModal();
+        openDoctorEnquiry(docIdx);
+      };
+      document.getElementById("serviceModal").classList.add("open");
+    }
+    function closeServiceModal() { document.getElementById("serviceModal").classList.remove("open"); }
+
+    // Lightbox Controls
+    let lbIndex = 0;
+    function renderLightbox() {
+      const item = CLINIC_CONFIG.gallery[lbIndex];
+      document.getElementById("lbImg").src = item.src;
+      document.getElementById("lbImg").alt = item.title;
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbCaption").textContent = item.caption;
+      document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${CLINIC_CONFIG.gallery.length}`;
+    }
+    function openLightbox(idx) { lbIndex = idx; renderLightbox(); document.getElementById("lightbox").classList.add("open"); }
+    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+    function stepLightbox(dir) {
+      lbIndex = (lbIndex + dir + CLINIC_CONFIG.gallery.length) % CLINIC_CONFIG.gallery.length;
+      renderLightbox();
+    }
+
+    // Navigation Interactions
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => mobileDrawer.classList.toggle("open"));
+    mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileDrawer.classList.remove("open")));
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 18);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeEnquiry(); closeServiceModal(); closeLightbox(); }
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+      }
+    });
+  </script>
+</body>
+</html>
